@@ -4,7 +4,7 @@ set -uo pipefail
 limit=${GRAPH_BUILD_LOOP_LIMIT:-10}
 workers=${GRAPH_BUILD_LOOP_WORKERS:-30}
 sleep_s=${GRAPH_BUILD_LOOP_SLEEP:-1}
-max_runs=${GRAPH_BUILD_LOOP_MAX_RUNS:-3} # 0 = unlimited
+max_runs=${GRAPH_BUILD_LOOP_MAX_RUNS:-0} # 0 = unlimited
 max_docs=${GRAPH_BUILD_LOOP_MAX_DOCS:-0} # 0 = unlimited
 
 run_count=0
