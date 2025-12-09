@@ -171,6 +171,7 @@ if __name__ == "__main__":
     concept_batch: list[GraphNode] = []
     embedding_batch: list[EmbeddingRecord] = []
     resource_batch: list[GraphNode] = []
+    example_batch: list[GraphNode] = []
     relation_batch: list[Relation] = []
 
     def flush_batches() -> None:
@@ -179,6 +180,9 @@ if __name__ == "__main__":
             vectors.add_embeddings_batch(embedding_batch)
             concept_batch.clear()
             embedding_batch.clear()
+        if example_batch:
+            graph.add_nodes_batch(example_batch)
+            example_batch.clear()
         if resource_batch:
             graph.add_nodes_batch(resource_batch)
             resource_batch.clear()
@@ -204,6 +208,11 @@ if __name__ == "__main__":
             for resource in kg.resources:
                 resource_batch.append(resource)
                 if len(resource_batch) >= batch_size:
+                    flush_batches()
+
+            for example in kg.examples:
+                example_batch.append(example)
+                if len(example_batch) >= batch_size:
                     flush_batches()
 
             for relation in kg.relations:

@@ -40,7 +40,7 @@ services:
       - CHROMA_HOST=chromadb
       - CHROMA_PORT=8000
       - OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
-      - OPENROUTER_MODEL=qwen2.5:latest
+      - OPENROUTER_MODEL=qwen/qwen-2.5-72b-instruct
     depends_on:
       - neo4j
       - mongodb

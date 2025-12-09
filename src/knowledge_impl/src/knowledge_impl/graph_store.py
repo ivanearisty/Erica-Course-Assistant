@@ -152,7 +152,11 @@ class Neo4jGraphStore(GraphStore):
 
     def _upsert_node(self, runner: Any, node: GraphNode) -> None:
         label = self._label_for(node)
-        props = node.model_dump(exclude_none=True)
+        # Neo4j properties must be primitives/arrays; drop dict metadata on Example nodes.
+        if isinstance(node, Example):
+            props = node.model_dump(exclude={"metadata"}, exclude_none=True)
+        else:
+            props = node.model_dump(exclude_none=True)
         existing = runner.run(f"MATCH (n:{label} {{id: $id}}) RETURN n", id=node.id).single()
 
         merged_props = props

@@ -5,8 +5,9 @@ from dataclasses import dataclass
 from logging import getLogger
 from typing import Annotated
 
-from chromadb import errors as chroma_errors
+from chromadb import __settings, errors as chroma_errors
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from knowledge_api import KnowledgeGraphFragment, Relation, RelationType
 from knowledge_impl import (
     ChromaConfig,
@@ -99,6 +100,13 @@ llm_client = OpenRouterClient(
 )
 
 app = FastAPI(title="Erica API", version="0.1.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 class ChatMessage(BaseModel):
@@ -125,6 +133,11 @@ class ChatCompletionResponse(BaseModel):
 
 def get_settings() -> Settings:
     return settings
+
+@app.get("/v1/models")
+def list_models(cfg: Annotated[Settings, Depends(get_settings)]) -> dict:
+    model_id = cfg.openrouter_model or "model-not-configured"
+    return {"object": "list", "data": [{"id": model_id, "object": "model"}]}
 
 
 def _build_neighborhood_from_query(user_query: str) -> KnowledgeGraphFragment:
