@@ -1,0 +1,29 @@
+[project]
+name = "ingestion-impl"
+version = "0.1.0"
+description = "Crawlers and parsers for Erica ingestion"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "knowledge-api",
+    "requests>=2.32.3",
+    "beautifulsoup4>=4.12.3",
+    "pypdf>=4.3.1",
+    "youtube-transcript-api>=0.6.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+knowledge-api = { workspace = true }
+
+[tool.ruff]
+line-length = 130
+
+target-version = "py311"
+extend = "../../pyproject.toml"
+
+[tool.ruff.lint]
+ignore = []

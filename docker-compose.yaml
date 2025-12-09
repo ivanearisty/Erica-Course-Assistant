@@ -1,0 +1,47 @@
+# docker-compose.yml
+services:
+  neo4j:
+    image: neo4j:latest
+    ports: ["7474:7474", "7687:7687"]
+    environment:
+      - NEO4J_AUTH=none
+      - NEO4J_AUTH=neo4j/please_change_me
+      - NEO4J_PLUGINS=["apoc", "graph-data-science"]
+
+  mongodb:
+    image: mongo:latest
+    ports: ["27017:27017"]
+
+  chromadb:
+    image: chromadb/chroma
+    ports: ["8000:8000"]
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    ports: ["3000:8080"]
+    environment:
+      - OPENAI_API_BASE_URL=http://erica-api:8080/v1
+      - OPENAI_API_KEY=sk-dummy-key
+    depends_on:
+      - erica-api
+
+  erica-api:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    ports: ["8080:8080"]
+    env_file: .env
+    environment:
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=please_change_me
+      - MONGO_URI=mongodb://mongodb:27017
+      - MONGO_DB=erica
+      - CHROMA_HOST=chromadb
+      - CHROMA_PORT=8000
+      - OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+      - OPENROUTER_MODEL=qwen2.5:latest
+    depends_on:
+      - neo4j
+      - mongodb
+      - chromadb

@@ -1,0 +1,32 @@
+[project]
+name = "erica-server"
+version = "0.1.0"
+description = "FastAPI backend wiring GraphRAG components for Erica"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.6",
+    "pydantic>=2.8.2",
+    "knowledge-api",
+    "knowledge-impl",
+    "llm-service",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+knowledge-api = { workspace = true }
+knowledge-impl = { workspace = true }
+llm-service = { workspace = true }
+
+[tool.ruff]
+line-length = 130
+
+target-version = "py311"
+extend = "../../pyproject.toml"
+
+[tool.ruff.lint]
+ignore = []

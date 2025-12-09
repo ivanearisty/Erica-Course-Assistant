@@ -1,0 +1,1 @@
+Ingestion helpers to pull course web pages, YouTube transcripts, and PDFs into the document store. Use `IngestionService` to wrap the crawler, PDF ingestor, YouTube transcript fetcher, and chunking utilities.

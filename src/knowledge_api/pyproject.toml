@@ -1,0 +1,24 @@
+[project]
+name = "knowledge-api"
+version = "0.1.0"
+description = "Abstractions and models for the Erica knowledge graph and stores"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.8.2",
+    "typing-extensions>=4.9.0",
+    "networkx>=3.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 130
+
+target-version = "py311"
+extend = "../../pyproject.toml"
+
+[tool.ruff.lint]
+ignore = []
